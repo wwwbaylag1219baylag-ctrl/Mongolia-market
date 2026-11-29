@@ -379,6 +379,42 @@ html.nx-theme-pending{background:#090909}html.nx-theme-pending body{visibility:h
 
 </style>
 
+<style id="UGALZ-HOME-PLATFORM-CARD-PHOTOS">
+/* Зөвхөн үндсэн нүүрний ЗАР, ХУДАЛДАА хоёр товчны зурагтай карт. */
+#home .platform-list > .platform-card{
+  position:relative;
+  isolation:isolate;
+  min-height:190px;
+  padding:24px 22px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.24);
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+#home .platform-list > .platform-card:first-child{
+  background-image:linear-gradient(90deg,rgba(8,13,22,.96) 0%,rgba(8,13,22,.78) 48%,rgba(8,13,22,.18) 100%),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85');
+}
+#home .platform-list > .platform-card:nth-child(2){
+  background-image:linear-gradient(90deg,rgba(20,10,5,.94) 0%,rgba(20,10,5,.72) 48%,rgba(20,10,5,.14) 100%),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85');
+}
+#home .platform-list > .platform-card .platform-icon,
+#home .platform-list > .platform-card .platform-title,
+#home .platform-list > .platform-card .platform-description{
+  position:relative;
+  z-index:1;
+  color:#fff!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+#home .platform-list > .platform-card .platform-icon{margin-bottom:12px}
+#home .platform-list > .platform-card .platform-title{font-size:20px}
+#home .platform-list > .platform-card .platform-description{max-width:88%;color:rgba(255,255,255,.9)!important}
+#home .platform-list > .platform-card:active{filter:brightness(.92)}
+@media(max-width:430px){
+  #home .platform-list > .platform-card{min-height:176px;padding:20px 18px}
+}
+</style>
+
 <style id="NEXORA-HOME-REFERENCE-IMAGE">
 /* Худалдааны үндсэн таб — хэрэглэгчийн илгээсэн эх зураг. Дарахад үйлдэл хийхгүй. */
 #home .nx-home-commerce-reference{position:relative;width:100%;max-width:560px;margin:0 auto;overflow:hidden;line-height:0;background:#061b58;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
