@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+<defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#193d63"/><stop offset="1" stop-color="#071426"/></linearGradient><linearGradient id="car" x2="0" y2="1"><stop stop-color="#ffe19a"/><stop offset="1" stop-color="#c78b39"/></linearGradient></defs>
+<rect width="1200" height="500" fill="url(#sky)"/><circle cx="950" cy="100" r="170" fill="#f7d58d" opacity=".2"/>
+<path d="M0 310 170 160l110 100 130-150 170 185 130-95 160 120 110-90 220 130v140H0Z" fill="#7892a5" opacity=".35"/><path d="M0 390 200 280l160 100 180-145 170 140 180-90 150 85 160-65v195H0Z" fill="#07111e" opacity=".85"/>
+<g transform="translate(490 205)"><ellipse cx="280" cy="205" rx="330" ry="34" fill="#000" opacity=".4"/><path d="m35 142 53-64q22-28 70-34l205-10q48-2 82 33l86 75 55 22q20 8 20 34v31H5v-48q0-23 30-39Z" fill="url(#car)" stroke="#ffe8b8" stroke-width="7"/><path d="m135 76 217-12q31-1 54 23l58 56H78Z" fill="#1b354b" stroke="#d5e3e9" stroke-width="6"/><path d="M255 68v77" stroke="#c8d7df" stroke-width="5"/><circle cx="130" cy="218" r="49" fill="#101820" stroke="#aab8c2" stroke-width="12"/><circle cx="130" cy="218" r="20" fill="#d5ad61"/><circle cx="460" cy="218" r="49" fill="#101820" stroke="#aab8c2" stroke-width="12"/><circle cx="460" cy="218" r="20" fill="#d5ad61"/></g>
+</svg>
