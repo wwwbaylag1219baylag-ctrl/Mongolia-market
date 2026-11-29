@@ -380,39 +380,17 @@ html.nx-theme-pending{background:#090909}html.nx-theme-pending body{visibility:h
 </style>
 
 <style id="UGALZ-HOME-PLATFORM-CARD-PHOTOS">
-/* Зөвхөн үндсэн нүүрний ЗАР, ХУДАЛДАА хоёр товчны зурагтай карт. */
-#home .platform-list > .platform-card{
-  position:relative;
-  isolation:isolate;
-  min-height:190px;
-  padding:24px 22px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.24);
-  background-size:cover;
-  background-position:center;
-  box-shadow:0 12px 28px rgba(0,0,0,.28);
-}
-#home .platform-list > .platform-card:first-child{
-  background-image:linear-gradient(90deg,rgba(8,13,22,.96) 0%,rgba(8,13,22,.78) 48%,rgba(8,13,22,.18) 100%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23243b55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23141e30%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22car%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f4c66a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b8792c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22500%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%2295%22%20r%3D%22180%22%20fill%3D%22%23e7bd73%22%20opacity%3D%22.16%22%2F%3E%3Cpath%20d%3D%22M0%20280%20170%20150l110%2095%20130-150%20170%20185%20130-95%20160%20120%20110-90%20220%20130v155H0Z%22%20fill%3D%22%237891a1%22%20opacity%3D%22.22%22%2F%3E%3Cpath%20d%3D%22M0%20350%20200%20260l160%20100%20180-145%20170%20140%20180-90%20150%2085%20160-65v215H0Z%22%20fill%3D%22%230c1726%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M0%20420h1200%22%20stroke%3D%22%23d6ad55%22%20stroke-width%3D%225%22%20opacity%3D%22.4%22%2F%3E%3Cg%20transform%3D%22translate(470%20205)%22%3E%3Cellipse%20cx%3D%22280%22%20cy%3D%22205%22%20rx%3D%22330%22%20ry%3D%2234%22%20fill%3D%22%23000%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M35%20142%2088%2078q22-28%2070-34l205-10q48-2%2082%2033l86%2075%2055%2022q20%208%2020%2034v31H5v-48q0-23%2030-39Z%22%20fill%3D%22url(%23car)%22%20stroke%3D%22%23f6d994%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22m135%2076%20217-12q31-1%2054%2023l58%2056H78Z%22%20fill%3D%22%231d3549%22%20stroke%3D%22%23d5e3e9%22%20stroke-width%3D%226%22%2F%3E%3Cpath%20d%3D%22M255%2068v77%22%20stroke%3D%22%23c8d7df%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M18%20169h565%22%20stroke%3D%22%23ffe1a1%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22218%22%20r%3D%2249%22%20fill%3D%22%23101820%22%20stroke%3D%22%23aab8c2%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22218%22%20r%3D%2220%22%20fill%3D%22%23d5ad61%22%2F%3E%3Ccircle%20cx%3D%22460%22%20cy%3D%22218%22%20r%3D%2249%22%20fill%3D%22%23101820%22%20stroke%3D%22%23aab8c2%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22460%22%20cy%3D%22218%22%20r%3D%2220%22%20fill%3D%22%23d5ad61%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-}
-#home .platform-list > .platform-card:nth-child(2){
-  background-image:linear-gradient(90deg,rgba(20,10,5,.94) 0%,rgba(20,10,5,.72) 48%,rgba(20,10,5,.14) 100%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg2%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2375452d%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23c17a3f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2340251d%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22bag%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffe0a0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d79a4e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22500%22%20fill%3D%22url(%23bg2)%22%2F%3E%3Ccircle%20cx%3D%22980%22%20cy%3D%2290%22%20r%3D%22190%22%20fill%3D%22%23ffe4b0%22%20opacity%3D%22.13%22%2F%3E%3Cpath%20d%3D%22M0%20350q220-110%20420%200t390-5%20390%200v155H0Z%22%20fill%3D%22%233d241b%22%20opacity%3D%22.42%22%2F%3E%3Cg%20transform%3D%22translate(610%2055)%22%3E%3Cellipse%20cx%3D%22260%22%20cy%3D%22365%22%20rx%3D%22300%22%20ry%3D%2230%22%20fill%3D%22%231c100c%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M75%20118h370l-35%20235H110Z%22%20fill%3D%22url(%23bag)%22%20stroke%3D%22%23ffe8bf%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M170%20125q0-110%2090-110t90%20110%22%20fill%3D%22none%22%20stroke%3D%22%23ffe8bf%22%20stroke-width%3D%2218%22%2F%3E%3Cpath%20d%3D%22M260%20225q-60-65-110-15%2020%2065%20110%2060%2090%205%20110-60-50-50-110%2015Z%22%20fill%3D%22%235c963f%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22145%22%20r%3D%2237%22%20fill%3D%22%23df5740%22%2F%3E%3Ccircle%20cx%3D%22410%22%20cy%3D%22155%22%20r%3D%2243%22%20fill%3D%22%23e8b63f%22%2F%3E%3Cpath%20d%3D%22M407%20111q-5-28%2018-35%22%20stroke%3D%22%23578b43%22%20stroke-width%3D%2210%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-}
-#home .platform-list > .platform-card .platform-icon,
-#home .platform-list > .platform-card .platform-title,
-#home .platform-list > .platform-card .platform-description{
-  position:relative;
-  z-index:1;
-  color:#fff!important;
-  text-shadow:0 2px 8px rgba(0,0,0,.55);
-}
+/* Зөвхөн үндсэн нүүрний ЗАР, ХУДАЛДАА хоёр картын зураг. */
+#home .platform-list > .platform-card{position:relative;isolation:isolate;min-height:190px;padding:24px 22px;overflow:hidden;border:1px solid rgba(255,255,255,.24);background:#172536;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+#home .platform-list > .platform-card .ugalz-home-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;display:block;pointer-events:none}
+#home .platform-list > .platform-card:first-child:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(8,13,22,.94),rgba(8,13,22,.72) 48%,rgba(8,13,22,.12));pointer-events:none}
+#home .platform-list > .platform-card:nth-child(2):after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(20,10,5,.92),rgba(20,10,5,.68) 48%,rgba(20,10,5,.10));pointer-events:none}
+#home .platform-list > .platform-card .platform-icon,#home .platform-list > .platform-card .platform-title,#home .platform-list > .platform-card .platform-description{position:relative;z-index:1;color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.55)}
 #home .platform-list > .platform-card .platform-icon{margin-bottom:12px}
 #home .platform-list > .platform-card .platform-title{font-size:20px}
 #home .platform-list > .platform-card .platform-description{max-width:88%;color:rgba(255,255,255,.9)!important}
 #home .platform-list > .platform-card:active{filter:brightness(.92)}
-@media(max-width:430px){
-  #home .platform-list > .platform-card{min-height:176px;padding:20px 18px}
-}
+@media(max-width:430px){#home .platform-list > .platform-card{min-height:176px;padding:20px 18px}}
 </style>
 
 <style id="NEXORA-HOME-REFERENCE-IMAGE">
@@ -1050,6 +1028,7 @@ textarea:disabled,
             class="platform-card"
             type="button"
             onclick="NEXORA.open('ads')">
+            <img class="ugalz-home-card-image" src="./assets/home-ads.svg?v=1" alt="" aria-hidden="true">
 
             <span class="platform-icon">▣</span>
 
@@ -1070,6 +1049,7 @@ textarea:disabled,
             class="platform-card"
             type="button"
             onclick="NEXORA.open('shop')">
+            <img class="ugalz-home-card-image" src="./assets/home-shop.svg?v=1" alt="" aria-hidden="true">
             <span class="platform-icon">🛍️</span>
             <span class="platform-title" data-i18n="shopTitle">ХУДАЛДААНЫ ПЛАТФОРМ</span>
             <span class="platform-description" data-i18n="shopDescription">
