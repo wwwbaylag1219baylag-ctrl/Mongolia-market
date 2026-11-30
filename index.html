@@ -6225,14 +6225,15 @@ textarea:disabled,
         '<div class="nx-cart-product-content"><b>'+esc(x.title)+'</b><p class="nx-market-muted">'+(x._channel==="retail"?"Жижиглэн худалдаа":"Бөөний худалдаа")+' · '+esc(store)+'</p><p>'+money(x._unit)+' × '+Number(x.qty||1)+' ш</p>'+
         '<button class="nx-market-btn secondary" data-cart-minus="'+esc(x._key)+'" data-cart-channel="'+x._channel+'">−</button> <button class="nx-market-btn secondary" data-cart-plus="'+esc(x._key)+'" data-cart-channel="'+x._channel+'">+</button> <button class="nx-market-btn secondary" data-cart-remove="'+esc(x._key)+'" data-cart-channel="'+x._channel+'">Устгах</button></div></article>';
     }).join("");
-    host.innerHTML='<button class="nx-market-btn secondary" id="nx-cart-back">‹ Буцах</button><h2 class="nexora-ad-heading">МИНИЙ НЭГДСЭН САГС</h2>'+
+    host.innerHTML='<div id="nx-cart-scroll" style="position:fixed;inset:0;z-index:100001;width:100%;height:100dvh;max-height:100dvh;box-sizing:border-box;overflow-x:hidden;overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;padding:12px 10px calc(36px + env(safe-area-inset-bottom));margin:0;background:#fff">'+
+      '<button class="nx-market-btn secondary" id="nx-cart-back">‹ Буцах</button><h2 class="nexora-ad-heading">МИНИЙ НЭГДСЭН САГС</h2>'+
       (rowHtml||'<p class="nx-market-muted">Сагс хоосон байна.</p>')+
       '<h3>ХҮРГҮҮЛЭХ МЭДЭЭЛЭЛ</h3><label class="nx-market-muted" for="nx-delivery-name">Хүлээн авагчийн нэр *</label><input class="nx-market-input" id="nx-delivery-name" autocomplete="name" placeholder="Овог, нэр">'+
       '<label class="nx-market-muted" for="nx-delivery-phone">Утасны дугаар *</label><input class="nx-market-input" id="nx-delivery-phone" type="tel" autocomplete="tel" placeholder="Утасны дугаар">'+
       '<label class="nx-market-muted" for="nx-delivery-address">Хаягийн дэлгэрэнгүй</label><textarea class="nx-market-input" id="nx-delivery-address" rows="2" placeholder="Дүүрэг, хороо, байр, тоот, орц"></textarea>'+
       '<button type="button" class="nx-market-btn secondary" id="nx-delivery-map">📍 Газрын зураг дээр байршил тэмдэглэх</button><p id="nx-delivery-map-label" class="nx-market-muted">Байршил сонгоогүй байна. Газрын зураг дээр pin тавина уу. *</p>'+
       '<label class="nx-market-muted" for="nx-delivery-note">Хүргэлтийн нэмэлт тайлбар</label><textarea class="nx-market-input" id="nx-delivery-note" rows="2" placeholder="Жишээ нь: орцны код, ойр орчны тэмдэглэгээ"></textarea>'+
-      '<h3>Нийт: '+money(total)+'</h3><button class="nx-market-btn" id="nx-cart-order" '+(rows.length?"":"disabled")+'>НЭГДСЭН ЗАХИАЛГА ӨГӨХ</button><p id="nx-market-msg" class="nx-market-muted"></p>';
+      '<h3>Нийт: '+money(total)+'</h3><button class="nx-market-btn" id="nx-cart-order" '+(rows.length?"":"disabled")+'>НЭГДСЭН ЗАХИАЛГА ӨГӨХ</button><p id="nx-market-msg" class="nx-market-muted"></p></div>';
     document.getElementById("nx-cart-back").onclick=render;
     window.__nxDeliveryPoint=null;
     document.getElementById("nx-delivery-map").onclick=()=>{
