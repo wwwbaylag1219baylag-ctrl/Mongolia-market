@@ -13238,3 +13238,21 @@ html,body,#app,#home,#home.screen,#home.screen.active{
 }
 </style>
 
+
+
+<style id="UGALZ-CART-MOBILE-SCROLL-FIX-20261130">
+/* Сагсны урт хүргэлтийн маягтыг утсан дээр бүтнээр нь доош гүйлгэх. Зөвхөн сагсны дэлгэцэд үйлчилнэ. */
+@media(max-width:699px){
+  #shop #market-app:has(#nx-cart-order){
+    height:auto!important;
+    min-height:100dvh!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain;
+    touch-action:pan-y;
+    padding:12px 10px calc(28px + env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
