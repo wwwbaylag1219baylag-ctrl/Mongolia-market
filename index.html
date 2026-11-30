@@ -991,6 +991,56 @@ textarea:disabled,
 }
 </style>
 
+
+<style id="UGALZ-TWO-HOME-TAB-PHOTO-FIX-20261130">
+/* Зөвхөн нүүрний хоёр платформын зураг: зургийг картын ард зөв давхаргад байрлуулна. */
+#home .platform-list > .platform-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#111!important;
+}
+#home .platform-list > .platform-card .ugalz-home-card-image{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+#home .platform-list > .platform-card:first-child:after,
+#home .platform-list > .platform-card:nth-child(2):after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  display:block!important;
+  pointer-events:none!important;
+}
+#home .platform-list > .platform-card:first-child:after{
+  background:linear-gradient(90deg,rgba(5,12,22,.88) 0%,rgba(5,12,22,.55) 48%,rgba(5,12,22,.08) 100%)!important;
+}
+#home .platform-list > .platform-card:nth-child(2):after{
+  background:linear-gradient(90deg,rgba(24,14,7,.88) 0%,rgba(24,14,7,.53) 48%,rgba(24,14,7,.08) 100%)!important;
+}
+#home .platform-list > .platform-card .platform-icon,
+#home .platform-list > .platform-card .platform-title,
+#home .platform-list > .platform-card .platform-description{
+  position:relative!important;
+  z-index:2!important;
+  color:#fff!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.8)!important;
+}
+#home .platform-list > .platform-card .platform-title{font-weight:900!important}
+@media(max-width:699px){
+  #home .platform-list > .platform-card{min-height:205px!important}
+}
+</style>
+
 </head>
 
 <body>
