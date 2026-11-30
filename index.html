@@ -12936,3 +12936,133 @@ html,body,#app,#home,#home.screen,#home.screen.active{
   #home .nexora-logo-hero{width:min(39vw,142px)!important;max-width:142px!important}
 }
 </style>
+
+
+
+<style id="UGALZ-HOMEPAGE-PREMIUM-REDESIGN-2026">
+/* Нүүр хуудасны визуал шинэчлэл — зөвхөн #home; бусад дэлгэц, өгөгдөл, үйлдэлд хүрэхгүй. */
+#home{
+  color:#f7f3e9!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(190,145,65,.13),transparent 42%),
+    linear-gradient(180deg,#11130f 0%,#080a0b 72%,#070808 100%)!important;
+}
+#home .home-content{
+  width:min(100%,1040px)!important;
+  max-width:1040px!important;
+  padding:clamp(14px,3vw,30px) clamp(16px,4vw,38px) 26px!important;
+}
+#home .hero{
+  padding:8px 10px 26px!important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+#home .hero-logo{
+  min-height:clamp(176px,25vw,236px)!important;
+  margin:0 auto 2px!important;
+  background-size:auto clamp(176px,25vw,236px)!important;
+}
+#home .nexora-logo-hero{
+  width:min(35vw,142px)!important;
+  max-width:142px!important;
+}
+#home .hero-description{
+  max-width:650px;
+  margin:10px auto 0!important;
+  color:#d9d0bd!important;
+  font-size:clamp(13px,2vw,16px)!important;
+  line-height:1.65!important;
+  letter-spacing:.015em;
+  text-wrap:balance;
+}
+#home .platform-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(12px,2vw,20px)!important;
+}
+#home .platform-list>.platform-card{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  min-height:clamp(230px,31vw,330px)!important;
+  padding:clamp(20px,3vw,30px)!important;
+  border:1px solid rgba(221,183,105,.48)!important;
+  border-radius:22px!important;
+  background-color:#111b27!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  overflow:hidden!important;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+#home .platform-list>.platform-card:first-child:after{
+  background:linear-gradient(100deg,rgba(5,12,22,.94) 0%,rgba(5,12,22,.72) 54%,rgba(5,12,22,.16) 100%)!important;
+}
+#home .platform-list>.platform-card:nth-child(2):after{
+  background:linear-gradient(100deg,rgba(24,14,7,.94) 0%,rgba(24,14,7,.72) 54%,rgba(24,14,7,.14) 100%)!important;
+}
+#home .platform-list>.platform-card .platform-icon{
+  margin:0 0 16px!important;
+  color:#f2d18a!important;
+  font-size:clamp(27px,4vw,38px)!important;
+}
+#home .platform-list>.platform-card .platform-title{
+  max-width:95%;
+  color:#fff7e8!important;
+  font-size:clamp(19px,2.5vw,27px)!important;
+  line-height:1.25!important;
+  letter-spacing:.025em;
+  text-shadow:0 2px 12px rgba(0,0,0,.7)!important;
+}
+#home .platform-list>.platform-card .platform-description{
+  max-width:82%!important;
+  margin-top:12px!important;
+  color:rgba(255,250,239,.91)!important;
+  font-size:clamp(13px,1.6vw,15px)!important;
+  line-height:1.65!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.75)!important;
+}
+#home .platform-list>.platform-card:active{
+  transform:scale(.985)!important;
+  border-color:#f0cf82!important;
+}
+#home .footer{
+  color:#95866c!important;
+  padding:22px 15px!important;
+}
+@media(min-width:700px){
+  #home .hero{padding-bottom:30px!important}
+}
+@media(max-width:699px){
+  #home .home-content{padding:8px 14px 18px!important}
+  #home .hero{padding:0 4px 20px!important}
+  #home .hero-logo{
+    min-height:clamp(174px,54vw,220px)!important;
+    background-size:auto clamp(174px,54vw,220px)!important;
+  }
+  #home .nexora-logo-hero{width:min(38vw,136px)!important}
+  #home .platform-list{
+    grid-template-columns:1fr!important;
+    gap:14px!important;
+  }
+  #home .platform-list>.platform-card{
+    min-height:clamp(190px,57vw,240px)!important;
+    padding:22px 20px!important;
+    border-radius:19px!important;
+  }
+  #home .platform-list>.platform-card .platform-title{font-size:21px!important}
+  #home .platform-list>.platform-card .platform-description{max-width:78%!important;font-size:13px!important}
+}
+@media(hover:hover) and (pointer:fine){
+  #home .platform-list>.platform-card:hover{
+    transform:translateY(-4px)!important;
+    border-color:rgba(242,209,138,.82)!important;
+    box-shadow:0 22px 46px rgba(0,0,0,.4),0 0 0 1px rgba(242,209,138,.12)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #home .platform-list>.platform-card{transition:none!important}
+}
+</style>
