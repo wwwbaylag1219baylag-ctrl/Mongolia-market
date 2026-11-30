@@ -1083,6 +1083,25 @@ textarea:disabled,
   line-height:1!important;
   color:#d5b36b!important;
 }
+#home .ugalz-home-weather-link{gap:9px!important}
+#home .ugalz-home-weather-link .ugalz-home-quick-label{flex:0 0 auto!important}
+#home .ugalz-home-weather-value{
+  margin-left:auto!important;
+  min-width:0!important;
+  text-align:right!important;
+  color:#fff!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#home .ugalz-home-weather-link #ugalz-weather-icon{font-size:20px!important}
+@media(max-width:390px){
+  #home .ugalz-home-weather-link{gap:7px!important;padding-inline:10px!important}
+  #home .ugalz-home-weather-link .ugalz-home-quick-label{font-size:10px!important;letter-spacing:.25px!important}
+  #home .ugalz-home-weather-value{font-size:11px!important}
+}
 #home .ugalz-home-quick-link:active{transform:scale(.99)!important}
 </style>
 
@@ -1160,10 +1179,10 @@ textarea:disabled,
             <span class="ugalz-home-quick-label">ТҮГЖРЭЛ ХАРАХ</span>
             <span class="ugalz-home-quick-arrow" aria-hidden="true">›</span>
           </a>
-          <a class="ugalz-home-quick-link ugalz-home-weather-link" href="https://www.google.com/search?q=Улаанбаатар+цаг+агаар" target="_blank" rel="noopener noreferrer">
-            <span class="ugalz-home-quick-icon" aria-hidden="true">🌤️</span>
-            <span class="ugalz-home-quick-label">ЦАГ АГААР ХАРАХ</span>
-            <span class="ugalz-home-quick-arrow" aria-hidden="true">›</span>
+          <a class="ugalz-home-quick-link ugalz-home-weather-link" href="https://www.google.com/search?q=Улаанбаатар+цаг+агаар" target="_blank" rel="noopener noreferrer" aria-label="Улаанбаатарын одоогийн цаг агаар">
+            <span class="ugalz-home-quick-icon" id="ugalz-weather-icon" aria-hidden="true">🌤️</span>
+            <span class="ugalz-home-quick-label">УЛААНБААТАР</span>
+            <span class="ugalz-home-weather-value" id="ugalz-weather-value" aria-live="polite">Цаг агаар ачаалж байна…</span>
           </a>
         </nav>
 
@@ -8686,6 +8705,44 @@ refresh();
 #market-app .nx-postpay-bank-details b{font-size:19px;color:#171717;overflow-wrap:anywhere}
 @media(max-width:360px){#market-app #nx-postpay-bank-list.nx-postpay-bank-grid{gap:7px!important}#market-app #nx-postpay-bank-list .nx-postpay-bank-choice{font-size:13px!important;padding:6px!important}}
 </style>
+
+<script id="UGALZ-LIVE-WEATHER-20261130">
+(function(){
+  const valueEl=document.getElementById('ugalz-weather-value');
+  const iconEl=document.getElementById('ugalz-weather-icon');
+  if(!valueEl||valueEl.dataset.started==='1')return;
+  valueEl.dataset.started='1';
+  const labels={
+    0:['Цэлмэг','☀️'],1:['Ихэнхдээ цэлмэг','🌤️'],2:['Багавтар үүлтэй','⛅'],3:['Үүлэрхэг','☁️'],
+    45:['Манантай','🌫️'],48:['Манантай','🌫️'],51:['Шиврээ','🌦️'],53:['Шиврээ','🌦️'],55:['Шиврээ','🌧️'],
+    56:['Хөлдүү шиврээ','🌧️'],57:['Хөлдүү шиврээ','🌧️'],61:['Бага зэргийн бороо','🌦️'],63:['Бороотой','🌧️'],65:['Аадар бороо','🌧️'],
+    66:['Хөлдүү бороо','🌧️'],67:['Хөлдүү бороо','🌧️'],71:['Бага цас','🌨️'],73:['Цастай','❄️'],75:['Их цас','❄️'],
+    77:['Цасан ширхэг','🌨️'],80:['Аадар','🌦️'],81:['Аадар бороо','🌧️'],82:['Хүчтэй аадар','⛈️'],
+    85:['Цасан шуурга','🌨️'],86:['Их цас','❄️'],95:['Аянгатай','⛈️'],96:['Мөндөртэй аянга','⛈️'],99:['Хүчтэй мөндөр','⛈️']
+  };
+  async function updateWeather(){
+    try{
+      const url='https://api.open-meteo.com/v1/forecast?latitude=47.9189&longitude=106.9177&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FUlaanbaatar';
+      const response=await fetch(url,{cache:'no-store'});
+      if(!response.ok)throw new Error('weather unavailable');
+      const data=await response.json();
+      const c=data.current;
+      if(!c||typeof c.temperature_2m!=='number')throw new Error('missing current weather');
+      const info=labels[c.weather_code]||['Цаг агаар','🌤️'];
+      const temp=Math.round(c.temperature_2m);
+      const wind=Math.round(c.wind_speed_10m||0);
+      valueEl.textContent=temp+'°C · '+info[0]+' · Салхи '+wind+' м/с';
+      iconEl.textContent=info[1];
+      valueEl.title='Мэдрэгдэх '+Math.round(c.apparent_temperature)+'°C · Чийгшил '+Math.round(c.relative_humidity_2m)+'%';
+    }catch(e){
+      valueEl.textContent='Мэдээлэл түр боломжгүй';
+      iconEl.textContent='🌥️';
+    }
+  }
+  updateWeather();
+  window.setInterval(updateWeather,15*60*1000);
+})();
+</script>
 </body>
 
 <style id="NEXORA-RETAIL-PLATFORM-HEADER-BACK-ARROW-2026">
