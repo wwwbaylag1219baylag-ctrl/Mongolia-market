@@ -13241,18 +13241,44 @@ html,body,#app,#home,#home.screen,#home.screen.active{
 
 
 <style id="UGALZ-CART-MOBILE-SCROLL-FIX-20261130">
-/* Сагсны урт хүргэлтийн маягтыг утсан дээр бүтнээр нь доош гүйлгэх. Зөвхөн сагсны дэлгэцэд үйлчилнэ. */
+/* Сагсны дэлгэцийг бүхэлд нь бие даасан, найдвартай гүйлгэх хэсэг болгоно. */
 @media(max-width:699px){
   #shop #market-app:has(#nx-cart-order){
-    height:auto!important;
+    position:fixed!important;
+    inset:0!important;
+    z-index:100!important;
+    display:block!important;
+    width:100%!important;
+    height:100dvh!important;
     min-height:100dvh!important;
     max-height:none!important;
+    box-sizing:border-box!important;
     overflow-x:hidden!important;
     overflow-y:auto!important;
     -webkit-overflow-scrolling:touch!important;
     overscroll-behavior-y:contain;
     touch-action:pan-y;
-    padding:12px 10px calc(28px + env(safe-area-inset-bottom))!important;
+    padding:12px 10px calc(32px + env(safe-area-inset-bottom))!important;
+    margin:0!important;
+    background:#fff!important;
+  }
+  #shop #market-app:has(#nx-cart-order) #nx-cart-back{
+    display:block!important;
+    position:relative!important;
+    z-index:2!important;
+    min-height:46px!important;
+    margin:0 0 12px!important;
+  }
+  #shop #market-app:has(#nx-cart-order) #nx-cart-order{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    min-height:58px!important;
+    margin:16px 0 18px!important;
+  }
+  #shop #market-app:has(#nx-cart-order) #nx-market-msg{
+    display:block!important;
+    padding-bottom:20px!important;
   }
 }
 </style>
