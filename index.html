@@ -1039,6 +1039,51 @@ textarea:disabled,
 @media(max-width:699px){
   #home .platform-list > .platform-card{min-height:205px!important}
 }
+
+</style>
+
+<style id="UGALZ-HOME-QUICK-LINKS-20261130">
+/* Нүүрний хоёр үндсэн табын доорх нарийн хэвтээ товчлолууд. */
+#home .ugalz-home-quick-links{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:9px!important;
+  width:100%!important;
+  margin:13px 0 2px!important;
+}
+#home .ugalz-home-quick-link{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:48px!important;
+  box-sizing:border-box!important;
+  padding:9px 15px!important;
+  border:1px solid rgba(207,169,91,.38)!important;
+  border-radius:10px!important;
+  background:linear-gradient(100deg,rgba(25,34,43,.97),rgba(15,18,22,.96))!important;
+  color:#f8f3e8!important;
+  text-decoration:none!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.13)!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+#home .ugalz-home-weather-link{
+  background:linear-gradient(100deg,rgba(32,54,68,.97),rgba(17,27,36,.96))!important;
+}
+#home .ugalz-home-quick-icon{font-size:19px!important;line-height:1!important}
+#home .ugalz-home-quick-label{
+  flex:1!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  letter-spacing:.65px!important;
+  color:#f5dfae!important;
+}
+#home .ugalz-home-quick-arrow{
+  font-size:25px!important;
+  line-height:1!important;
+  color:#d5b36b!important;
+}
+#home .ugalz-home-quick-link:active{transform:scale(.99)!important}
 </style>
 
 </head>
@@ -1109,7 +1154,18 @@ textarea:disabled,
 
         </div>
 
-        
+        <nav class="ugalz-home-quick-links" aria-label="Өдөр тутмын мэдээлэл">
+          <a class="ugalz-home-quick-link" href="https://www.google.com/maps/@47.918873,106.917701,12z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer">
+            <span class="ugalz-home-quick-icon" aria-hidden="true">🚗</span>
+            <span class="ugalz-home-quick-label">ТҮГЖРЭЛ ХАРАХ</span>
+            <span class="ugalz-home-quick-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="ugalz-home-quick-link ugalz-home-weather-link" href="https://www.google.com/search?q=Улаанбаатар+цаг+агаар" target="_blank" rel="noopener noreferrer">
+            <span class="ugalz-home-quick-icon" aria-hidden="true">🌤️</span>
+            <span class="ugalz-home-quick-label">ЦАГ АГААР ХАРАХ</span>
+            <span class="ugalz-home-quick-arrow" aria-hidden="true">›</span>
+          </a>
+        </nav>
 
       </div>
 
