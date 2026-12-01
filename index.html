@@ -3941,7 +3941,6 @@ textarea:disabled,
       const {data:config,error:settingsError}=await db.rpc("nexora_public_ad_package_config");
       if(settingsError)throw settingsError;
       packages.forEach(p=>{const v=config?.[p.type]||{};p.days=Number(v.days??p.days);p.amount=Number(v.amount??p.amount);});
-      // Энгийн багц ч төлбөртэй: бүх зар төлбөр баталгаажсаны дараа нийтлэгдэнэ.
     } catch(error) {
       message("Зарын багцын үнийг ачаалж чадсангүй: "+error.message,true);
       return;
@@ -4251,10 +4250,10 @@ textarea:disabled,
     content.innerHTML = `
       <div class="nx-create-screen">
         <div class="nx-create-title">
-          ${paid ? "ТӨЛБӨРИЙН БАРИМТ ИЛГЭЭЛЭЭ" : "ТАНЫ ЗАР НИЙТЛЭГДЛЭЭ"}
+          ${paid ? "ТӨЛБӨРИЙН БАРИМТ ИЛГЭЭЛЭЭ" : "ТАНЫ ҮНЭГҮЙ ЗАР АМЖИЛТТАЙ НИЙТЛЭГДЛЭЭ"}
         </div>
         <div class="nx-create-category">
-          Таны зар системд хадгалагдлаа.
+          ${paid ? "Таны зарын мэдээлэл хадгалагдлаа." : "Таны үнэгүй зар амжилттай нийтлэгдэж, шууд идэвхжлээ."}
           <br><br>
           <strong>Зарын дугаар:</strong> ${esc(createdAdId)}
           <br><strong>Багц:</strong> ${esc(selectedPackage.name)}
@@ -4264,7 +4263,7 @@ textarea:disabled,
           <br><br>
           ${paid
             ? "Админ шилжүүлгийг шалгаж баталгаажуулсны дараа зар идэвхжинэ."
-            : "Таны үнэгүй зар амжилттай нийтлэгдлээ. Ангиллын зарын жагсаалтаас шууд харах боломжтой."}
+            : "Админы хүсэлтэд орохгүй. Ангиллын зарын жагсаалтаас шууд харах боломжтой."}
         </div>
         <button class="nx-create-submit" type="button"
           data-nx-create-finish>ҮНДСЭН АНГИЛАЛ РУУ БУЦАХ</button>
