@@ -4051,7 +4051,7 @@ textarea:disabled,
       phone: pendingAd.phone,
       latitude: pendingAd.latitude,
       longitude: pendingAd.longitude,
-      status: isFreePackage ? "pending_review" : "pending_payment",
+      status: isFreePackage ? "active" : "pending_payment",
       package_type: packageInfo.type,
       package_days: packageInfo.days,
       package_amount: packageInfo.amount,
@@ -4264,7 +4264,7 @@ textarea:disabled,
           <br><br>
           ${paid
             ? "Админ шилжүүлгийг шалгаж баталгаажуулсны дараа зар идэвхжинэ."
-            : "Таны үнэгүй зар админы хяналтад орлоо. Зөвшөөрсний дараа ангиллын зарын жагсаалтад нийтлэгдэнэ."}
+            : "Таны үнэгүй зар амжилттай нийтлэгдлээ. Ангиллын зарын жагсаалтаас шууд харах боломжтой."}
         </div>
         <button class="nx-create-submit" type="button"
           data-nx-create-finish>ҮНДСЭН АНГИЛАЛ РУУ БУЦАХ</button>
