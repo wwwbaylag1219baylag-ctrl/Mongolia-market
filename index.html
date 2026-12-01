@@ -4023,8 +4023,8 @@ textarea:disabled,
   async function createAd(packageInfo) {
     const selection = window.NEXORA_AD_SELECTION;
     if (!selection) throw new Error("Зарын ангилал олдсонгүй.");
-    if (!Number.isFinite(Number(packageInfo.amount)) || Number(packageInfo.amount) <= 0) {
-      throw new Error("Зарын багц төлбөртэй байх ёстой. Үнийн тохиргоог шалгана уу.");
+    if (!Number.isFinite(Number(packageInfo.amount)) || Number(packageInfo.amount) < 0) {
+      throw new Error("Зарын багцын үнэ буруу байна. Үнийн тохиргоог шалгана уу.");
     }
 
     const adId = window.crypto && typeof window.crypto.randomUUID === "function"
@@ -4037,9 +4037,12 @@ textarea:disabled,
     expires.setDate(expires.getDate() + packageInfo.days);
     createdAdId = adId;
 
+    const authResult = await db.auth.getUser();
+    const ownerId = authResult.data && authResult.data.user ? authResult.data.user.id : null;
+    const isFreePackage = Number(packageInfo.amount) === 0;
     const result = await db.from("classified_ads").insert({
       id: adId,
-      owner_id: null,
+      owner_id: ownerId,
       title: pendingAd.title,
       category: selection.category,
       subcategory: selection.subcategory,
@@ -4048,7 +4051,7 @@ textarea:disabled,
       phone: pendingAd.phone,
       latitude: pendingAd.latitude,
       longitude: pendingAd.longitude,
-      status: "pending_payment",
+      status: isFreePackage ? "pending_review" : "pending_payment",
       package_type: packageInfo.type,
       package_days: packageInfo.days,
       package_amount: packageInfo.amount,
@@ -4063,7 +4066,7 @@ textarea:disabled,
     if (pendingAd.files.length) {
       await uploadAdImages(createdAdId, null, pendingAd.files);
     }
-    return null;
+    return isFreePackage;
   }
 
   async function showBanks() {
@@ -4261,7 +4264,7 @@ textarea:disabled,
           <br><br>
           ${paid
             ? "Админ шилжүүлгийг шалгаж баталгаажуулсны дараа зар идэвхжинэ."
-            : "Таны зар сонгосон үндсэн болон дэд ангиллын зарын жагсаалтад нийтлэгдлээ."}
+            : "Таны үнэгүй зар админы хяналтад орлоо. Зөвшөөрсний дараа ангиллын зарын жагсаалтад нийтлэгдэнэ."}
         </div>
         <button class="nx-create-submit" type="button"
           data-nx-create-finish>ҮНДСЭН АНГИЛАЛ РУУ БУЦАХ</button>
@@ -4416,8 +4419,9 @@ textarea:disabled,
       packageButton.textContent = "ЗАР ҮҮСГЭЖ БАЙНА...";
 
       try {
-        await createAd(selectedPackage);
-        await showBanks();
+        const isFree = await createAd(selectedPackage);
+        if (isFree) showComplete(false);
+        else await showBanks();
       } catch (error) {
         message("Зар үүсгэхэд алдаа гарлаа: " + error.message, true);
         packageButton.disabled = false;
